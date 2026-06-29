@@ -138,7 +138,7 @@ function MyBooks() {
 
         <img
 
-            src={`http://localhost:8080${book.coverImage}`}
+            src={`${import.meta.env.VITE_API_URL}${book.coverImage}`}
             alt={book.title}
 
             className="

@@ -152,7 +152,7 @@ function BookDetails() {
                 "
             >
                 <img
-                    src={`http://localhost:8080${book.coverImage}`}
+                    src={`${import.meta.env.VITE_API_URL}${book.coverImage}`}
                     alt={book.title}
                     className="
                         w-full
@@ -174,7 +174,7 @@ function BookDetails() {
         }
 
         window.open(
-            `http://localhost:8080${book.pdfFile}`,
+            `${import.meta.env.VITE_API_URL}${book.pdfFile}`,
             "_blank"
         );
     }}

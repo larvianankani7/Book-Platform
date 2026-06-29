@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:8080";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const getAllBooks = async () => {
 
@@ -91,22 +91,31 @@ export const uploadBook = async (bookData) => {
 };
 export const uploadCover = async (file) => {
 
+    const token =
+        localStorage.getItem("token");
+
     const formData = new FormData();
 
-    formData.append(
-        "file",
-        file
-    );
+    formData.append("file", file);
 
     const response =
         await axios.post(
             `${API_URL}/upload/cover`,
-            formData
+            formData,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "multipart/form-data"
+                }
+            }
         );
 
     return response.data;
 };
 export const uploadPdf = async (file) => {
+
+    const token =
+        localStorage.getItem("token");
 
     const formData = new FormData();
 
@@ -115,10 +124,14 @@ export const uploadPdf = async (file) => {
     const response =
         await axios.post(
             `${API_URL}/upload/pdf`,
-            formData
+            formData,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "multipart/form-data"
+                }
+            }
         );
-
-    console.log("PDF RESPONSE =", response.data);
 
     return response.data;
 };

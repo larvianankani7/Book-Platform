@@ -109,7 +109,7 @@ const updatedUser =
                     {user.profilePicture ? (
 
                         <img
-                            src={`http://localhost:8080${user.profilePicture}`}
+                            src={`${import.meta.env.VITE_API_URL}${user.profilePicture}`}
                             alt="Profile"
                             className="
                                 w-32
